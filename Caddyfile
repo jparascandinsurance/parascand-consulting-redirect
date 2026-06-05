@@ -1,0 +1,16 @@
+# Parascand Consulting — redirect-only deploy.
+# The marketing site is now hosted on GoHighLevel (LeadConnector).
+# This Caddyfile sends every request 301 → the GHL-hosted site.
+
+:{$PORT} {
+	# Catch-all permanent redirect to the GHL-hosted Parascand site.
+	# Any path (/, /pricing, /voice-ai, anything) lands on the same destination.
+	redir https://sites.leadconnectorhq.com/preview/7gS9Srw9Spe0jowgcicP?notrack=true 301
+
+	# Security defaults (still apply to the redirect response).
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

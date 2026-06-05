@@ -1,0 +1,4 @@
+# Site is now hosted on GoHighLevel. This deploy is redirect-only.
+# Don't index the redirect stubs — indexers should follow to the GHL site.
+User-agent: *
+Disallow: /
